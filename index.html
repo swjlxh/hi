@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Vault</title>
+<style>
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  outline:none;
+}
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:"Courier New",monospace;
+  background:#050505;
+  color:#fff;
+}
+body{
+  padding:22px;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    radial-gradient(circle at 20% 30%,rgba(255,255,255,.14),transparent 26%),
+    radial-gradient(circle at 75% 20%,rgba(255,255,255,.08),transparent 28%),
+    #050505;
+  background-size:18px 18px,18px 18px,100% 100%,100% 100%,100% 100%;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:-25%;
+  z-index:-2;
+  background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.07),transparent,rgba(255,255,255,.04),transparent);
+  filter:blur(46px);
+  animation:bgFlow 28s linear infinite;
+  opacity:.3;
+  pointer-events:none;
+}
+@keyframes bgFlow{
+  from{transform:rotate(0deg) scale(1.1);}
+  to{transform:rotate(360deg) scale(1.1);}
+}
+.page{
+  width:min(1040px,100%);
+  margin:0 auto;
+}
+.container{
+  position:relative;
+  overflow:hidden;
+  padding:24px;
+  border:2px solid rgba(255,255,255,.88);
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.035));
+  box-shadow:
+    0 0 0 4px rgba(0,0,0,.78),
+    0 0 0 6px rgba(255,255,255,.24),
+    12px 12px 0 rgba(255,255,255,.04),
+    0 24px 60px rgba(0,0,0,.78),
+    inset 0 0 26px rgba(255,255,255,.06);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.container::before{
+  content:"";
+  position:absolute;
+  inset:-70%;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.1) 48%,rgba(255,255,255,.035) 55%,transparent 65%);
+  animation:glassFlow 20s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes glassFlow{
+  0%{transform:translateX(-7%) translateY(-3%) rotate(0);}
+  50%{transform:translateX(7%) translateY(3%) rotate(3deg);}
+  100%{transform:translateX(-7%) translateY(-3%) rotate(0);}
+}
+.content{
+  position:relative;
+  z-index:1;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding-bottom:16px;
+  margin-bottom:22px;
+  border-bottom:2px solid rgba(255,255,255,.5);
+}
+h1{
+  margin:0;
+  font-size:clamp(30px,4vw,44px);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  text-shadow:2px 2px 0 #000,4px 4px 0 rgba(255,255,255,.12);
+}
+.badge{
+  flex:0 0 auto;
+  padding:10px 12px;
+  border:2px solid #fff;
+  background:rgba(0,0,0,.34);
+  box-shadow:4px 4px 0 rgba(255,255,255,.18),inset 0 0 16px rgba(255,255,255,.07);
+  font-size:12px;
+  letter-spacing:1px;
+}
+.upload-box{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:130px;
+  margin-bottom:22px;
+  padding:20px;
+  text-align:center;
+  border:2px dashed rgba(255,255,255,.7);
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  box-shadow:inset 0 0 24px rgba(255,255,255,.06),7px 7px 0 rgba(255,255,255,.04);
+  overflow:hidden;
+}
+.upload-box::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  transform:translateX(-100%);
+  animation:shine 10s ease-in-out infinite;
+}
+@keyframes shine{
+  0%,40%{transform:translateX(-100%);}
+  78%,100%{transform:translateX(100%);}
+}
+.upload-inner{
+  position:relative;
+  z-index:1;
+}
+.upload-title{
+  margin-bottom:14px;
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+input[type=file]{
+  display:none;
+}
+button,.upload-label{
+  appearance:none;
+  -webkit-appearance:none;
+  border:2px solid #fff;
+  background:#fff;
+  color:#000;
+  font-family:inherit;
+  font-weight:bold;
+  letter-spacing:1px;
+  cursor:pointer;
+  box-shadow:4px 4px 0 #000,6px 6px 0 rgba(255,255,255,.2);
+  transition:transform .08s ease,box-shadow .08s ease,background .08s ease,color .08s ease;
+}
+.upload-label{
+  display:inline-block;
+  padding:12px 20px;
+  font-size:15px;
+}
+button{
+  padding:8px 11px;
+  font-size:12px;
+}
+button:hover,.upload-label:hover{
+  background:#111;
+  color:#fff;
+  box-shadow:4px 4px 0 #fff,6px 6px 0 rgba(0,0,0,.75);
+}
+button:active,.upload-label:active{
+  transform:translate(4px,4px);
+  box-shadow:0 0 0 #000,2px 2px 0 rgba(255,255,255,.2);
+}
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+.section-title h2{
+  margin:0;
+  font-size:22px;
+  letter-spacing:2px;
+}
+.count{
+  padding:6px 10px;
+  border:2px solid rgba(255,255,255,.72);
+  background:rgba(0,0,0,.28);
+  color:rgba(255,255,255,.82);
+  font-size:12px;
+  white-space:nowrap;
+}
+.file-area{
+  display:grid;
+  gap:12px;
+}
+.file-card{
+  padding:16px;
+  border:2px solid rgba(255,255,255,.84);
+  background:rgba(255,255,255,.94);
+  color:#000;
+  box-shadow:7px 7px 0 rgba(255,255,255,.05),inset 0 0 22px rgba(0,0,0,.035);
+  contain:content;
+}
+.file-name{
+  color:#000;
+  font-size:23px;
+  line-height:1.24;
+  font-weight:900;
+  word-break:break-all;
+  letter-spacing:.4px;
+}
+.file-info{
+  margin-top:7px;
+  color:#333;
+  font-size:12px;
+  line-height:1.45;
+}
+.file-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.open-btn{
+  background:#000;
+  color:#fff;
+  border-color:#000;
+}
+.delete-btn{
+  background:#fff;
+  color:#000;
+  border-color:#000;
+}
+.file-empty{
+  padding:32px;
+  text-align:center;
+  border:2px solid rgba(255,255,255,.72);
+  background:rgba(255,255,255,.075);
+  color:rgba(255,255,255,.68);
+  letter-spacing:2px;
+}
+.progress{
+  display:none;
+  margin-top:14px;
+  color:rgba(255,255,255,.74);
+  font-size:12px;
+  letter-spacing:1px;
+}
+.progress.active{
+  display:block;
+}
+.viewer-page{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  background:#000;
+  overflow:hidden;
+}
+.viewer-page.active{
+  display:block;
+}
+.viewer-toolbar{
+  position:fixed;
+  left:0;
+  top:0;
+  right:0;
+  height:50px;
+  z-index:10002;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 10px;
+  border-bottom:1px solid rgba(255,255,255,.82);
+  background:rgba(0,0,0,.94);
+  color:#fff;
+  box-shadow:0 8px 20px rgba(0,0,0,.42);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transform:translateY(0);
+  transition:transform .18s ease,opacity .18s ease;
+}
+.viewer-page.toolbar-hidden .viewer-toolbar{
+  transform:translateY(-100%);
+  opacity:0;
+  pointer-events:none;
+}
+.viewer-title{
+  min-width:0;
+}
+.viewer-title strong{
+  display:block;
+  max-width:58vw;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:13px;
+  letter-spacing:1px;
+}
+.viewer-title span{
+  display:block;
+  margin-top:2px;
+  color:rgba(255,255,255,.6);
+  font-size:11px;
+}
+.viewer-actions{
+  display:flex;
+  gap:8px;
+  flex:0 0 auto;
+}
+.viewer-actions button{
+  box-shadow:none;
+  border:1px solid #fff;
+  padding:7px 10px;
+}
+.viewer-handle{
+  position:fixed;
+  top:8px;
+  right:8px;
+  z-index:10003;
+  display:none;
+  width:42px;
+  height:34px;
+  border:1px solid rgba(255,255,255,.85);
+  background:rgba(0,0,0,.78);
+  color:#fff;
+  box-shadow:none;
+  font-size:18px;
+}
+.viewer-page.toolbar-hidden .viewer-handle{
+  display:block;
+}
+.viewer-stage{
+  position:fixed;
+  inset:50px 0 0 0;
+  z-index:10000;
+  background:#000;
+  transition:top .18s ease;
+  overflow:hidden;
+}
+.viewer-page.toolbar-hidden .viewer-stage{
+  top:0;
+}
+#fullscreenViewer{
+  width:100%;
+  height:100%;
+  border:none;
+  display:block;
+  background:#000;
+  opacity:0;
+  transition:opacity .16s ease;
+  will-change:opacity;
+}
+#fullscreenViewer.ready{
+  opacity:1;
+}
+.viewer-loading{
+  position:fixed;
+  inset:50px 0 0 0;
+  z-index:10001;
+  display:none;
+  place-items:center;
+  background:#000;
+  color:#fff;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.viewer-loading.active{
+  display:grid;
+}
+.viewer-loading-box{
+  width:min(320px,80vw);
+  padding:22px;
+  border:2px solid #fff;
+  background:#050505;
+  text-align:center;
+  box-shadow:8px 8px 0 rgba(255,255,255,.12);
+}
+.viewer-loading-text{
+  margin-bottom:14px;
+  font-size:14px;
+}
+.viewer-loading-bar{
+  width:100%;
+  height:12px;
+  border:2px solid #fff;
+  overflow:hidden;
+}
+.viewer-loading-bar::before{
+  content:"";
+  display:block;
+  width:42%;
+  height:100%;
+  background:#fff;
+  animation:loadMove 1.1s ease-in-out infinite;
+}
+@keyframes loadMove{
+  0%{transform:translateX(-110%);}
+  100%{transform:translateX(250%);}
+}
+.viewer-page.toolbar-hidden .viewer-loading{
+  top:0;
+}
+body.viewer-open{
+  overflow:hidden;
+  padding:0;
+  background:#000;
+}
+body.viewer-open::before,
+body.viewer-open::after,
+body.viewer-open .page{
+  display:none;
+}
+@media(max-width:720px){
+  body{
+    padding:14px;
+  }
+  body.viewer-open{
+    padding:0;
+  }
+  .container{
+    padding:16px;
+  }
+  .topbar{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .badge{
+    width:100%;
+  }
+  .file-name{
+    font-size:20px;
+  }
+  .viewer-toolbar{
+    height:54px;
+  }
+  .viewer-stage,
+  .viewer-loading{
+    top:54px;
+  }
+  .viewer-title strong{
+    max-width:42vw;
+  }
+  .viewer-actions button{
+    padding:7px 8px;
+    font-size:11px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="container">
+    <div class="content">
+      <div class="topbar">
+        <h1>HTML Vault</h1>
+        <div class="badge">LOCAL<br>STABLE</div>
+      </div>
+      <section class="upload-box">
+        <div class="upload-inner">
+          <div class="upload-title">IMPORT HTML</div>
+          <label class="upload-label" for="fileInput">SELECT FILES</label>
+          <input type="file" id="fileInput" accept=".html,.htm,text/html" multiple>
+          <div class="progress" id="progressText">IMPORTING...</div>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <h2>FILES</h2>
+          <div class="count" id="fileCount">0 FILES</div>
+        </div>
+        <div class="file-area" id="fileList">
+          <div class="file-empty">EMPTY</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<section class="viewer-page" id="viewerPage">
+  <div class="viewer-toolbar">
+    <div class="viewer-title">
+      <strong id="viewerFileName">NO FILE</strong>
+      <span id="viewerFileMeta">READY</span>
+    </div>
+    <div class="viewer-actions">
+      <button type="button" id="reloadBtn">RELOAD</button>
+      <button type="button" id="hideToolbarBtn">HIDE</button>
+      <button type="button" id="backBtn">BACK</button>
+    </div>
+  </div>
+  <button class="viewer-handle" type="button" id="showToolbarBtn">☰</button>
+  <div class="viewer-stage">
+    <iframe
+      id="fullscreenViewer"
+      sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-downloads allow-same-origin"
+    ></iframe>
+  </div>
+  <div class="viewer-loading" id="viewerLoading">
+    <div class="viewer-loading-box">
+      <div class="viewer-loading-text">LOADING HTML</div>
+      <div class="viewer-loading-bar"></div>
+    </div>
+  </div>
+</section>
+<script>
+const DB_NAME = "HTML_VAULT_STABLE_OPEN_V3";
+const DB_VERSION = 1;
+const META_STORE = "meta";
+const DATA_STORE = "data";
+let db = null;
+let currentMeta = null;
+let currentUrl = null;
+let nextUrlToRevoke = null;
+let loadingTimer = null;
+let savedScrollY = 0;
+let openToken = 0;
+function idle(){
+  return new Promise(resolve=>{
+    if("requestIdleCallback" in window){
+      requestIdleCallback(resolve,{timeout:250});
+    }else{
+      setTimeout(resolve,0);
+    }
+  });
+}
+function frame(){
+  return new Promise(resolve=>requestAnimationFrame(resolve));
+}
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME,DB_VERSION);
+    request.onupgradeneeded = event=>{
+      db = event.target.result;
+      if(!db.objectStoreNames.contains(META_STORE)){
+        const meta = db.createObjectStore(META_STORE,{
+          keyPath:"id",
+          autoIncrement:true
+        });
+        meta.createIndex("order","order",{unique:false});
+      }
+      if(!db.objectStoreNames.contains(DATA_STORE)){
+        db.createObjectStore(DATA_STORE,{
+          keyPath:"id"
+        });
+      }
+    };
+    request.onsuccess = event=>{
+      db = event.target.result;
+      resolve(db);
+    };
+    request.onerror = event=>reject(event.target.error);
+  });
+}
+function store(name,mode){
+  return db.transaction([name],mode).objectStore(name);
+}
+function getAllMeta(){
+  return new Promise((resolve,reject)=>{
+    const req = store(META_STORE,"readonly").getAll();
+    req.onsuccess = event=>resolve(event.target.result || []);
+    req.onerror = event=>reject(event.target.error);
+  });
+}
+function addMeta(meta){
+  return new Promise((resolve,reject)=>{
+    const req = store(META_STORE,"readwrite").add(meta);
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = event=>reject(event.target.error);
+  });
+}
+function putMeta(meta){
+  return new Promise((resolve,reject)=>{
+    const req = store(META_STORE,"readwrite").put(meta);
+    req.onsuccess = ()=>resolve();
+    req.onerror = event=>reject(event.target.error);
+  });
+}
+function deleteMeta(id){
+  return new Promise((resolve,reject)=>{
+    const req = store(META_STORE,"readwrite").delete(id);
+    req.onsuccess = ()=>resolve();
+    req.onerror = event=>reject(event.target.error);
+  });
+}
+function putData(id,blob){
+  return new Promise((resolve,reject)=>{
+    const req = store(DATA_STORE,"readwrite").put({
+      id:id,
+      blob:blob
+    });
+    req.onsuccess = ()=>resolve();
+    req.onerror = event=>reject(event.target.error);
+  });
+}
+function getData(id){
+  return new Promise((resolve,reject)=>{
+    const req = store(DATA_STORE,"readonly").get(id);
+    req.onsuccess = event=>resolve(event.target.result || null);
+    req.onerror = event=>reject(event.target.error);
+  });
+}
+function deleteData(id){
+  return new Promise((resolve,reject)=>{
+    const req = store(DATA_STORE,"readwrite").delete(id);
+    req.onsuccess = ()=>resolve();
+    req.onerror = event=>reject(event.target.error);
+  });
+}
+async function getNextOrder(){
+  const files = await getAllMeta();
+  let max = 0;
+  for(const file of files){
+    const order = Number(file.order);
+    if(Number.isFinite(order) && order > max) max = order;
+  }
+  return max + 1;
+}
+async function importFiles(files){
+  const progress = document.getElementById("progressText");
+  progress.classList.add("active");
+  let order = await getNextOrder();
+  for(let i=0;i<files.length;i++){
+    const file = files[i];
+    progress.textContent = `IMPORT ${i + 1} / ${files.length}`;
+    const meta = {
+      name:file.name,
+      size:file.size,
+      type:"text/html",
+      time:new Date().toLocaleString(),
+      order:order++
+    };
+    const id = await addMeta(meta);
+    const htmlBlob = file.slice(0,file.size,"text/html;charset=UTF-8");
+    await putData(id,htmlBlob);
+    await idle();
+  }
+  progress.textContent = "DONE";
+  await new Promise(resolve=>setTimeout(resolve,300));
+  progress.classList.remove("active");
+}
+function sortMeta(files){
+  return files.sort((a,b)=>{
+    const ao = Number.isFinite(Number(a.order)) ? Number(a.order) : Number(a.id || 0);
+    const bo = Number.isFinite(Number(b.order)) ? Number(b.order) : Number(b.id || 0);
+    return ao - bo;
+  });
+}
+async function normalizeOrders(files){
+  const sorted = sortMeta(files.slice());
+  for(let i=0;i<sorted.length;i++){
+    const next = i + 1;
+    if(sorted[i].order !== next){
+      sorted[i].order = next;
+      await putMeta(sorted[i]);
+      await idle();
+    }
+  }
+}
+function formatSize(size){
+  if(size < 1024) return size + " B";
+  if(size < 1024 * 1024) return (size / 1024).toFixed(2) + " KB";
+  return (size / 1024 / 1024).toFixed(2) + " MB";
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g,match=>{
+    const map = {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    };
+    return map[match];
+  });
+}
+async function renderFileList(){
+  const list = document.getElementById("fileList");
+  const count = document.getElementById("fileCount");
+  let files = await getAllMeta();
+  await normalizeOrders(files);
+  files = sortMeta(await getAllMeta());
+  list.innerHTML = "";
+  count.textContent = `${files.length} FILE${files.length === 1 ? "" : "S"}`;
+  if(files.length === 0){
+    list.innerHTML = `<div class="file-empty">EMPTY</div>`;
+    return;
+  }
+  const fragment = document.createDocumentFragment();
+  for(const file of files){
+    const card = document.createElement("div");
+    card.className = "file-card";
+    card.innerHTML = `
+      <div class="file-name">${escapeHtml(file.name)}</div>
+      <div class="file-info">${formatSize(file.size)} / ${escapeHtml(file.time)}</div>
+      <div class="file-actions">
+        <button class="open-btn" type="button">OPEN</button>
+        <button class="delete-btn" type="button">DELETE</button>
+      </div>
+    `;
+    card.querySelector(".open-btn").onclick = ()=>{
+      openFile(file);
+    };
+    card.querySelector(".delete-btn").onclick = async ()=>{
+      if(!confirm("DELETE FILE?")) return;
+      await deleteMeta(file.id);
+      await deleteData(file.id);
+      if(currentMeta && currentMeta.id === file.id){
+        closeViewer();
+      }
+      await renderFileList();
+    };
+    fragment.appendChild(card);
+  }
+  list.appendChild(fragment);
+}
+async function openFile(meta){
+  const token = ++openToken;
+  const record = await getData(meta.id);
+  if(token !== openToken) return;
+  if(!record || !record.blob){
+    alert("FILE DATA MISSING");
+    return;
+  }
+  currentMeta = meta;
+  savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  const viewerPage = document.getElementById("viewerPage");
+  const iframe = document.getElementById("fullscreenViewer");
+  const loading = document.getElementById("viewerLoading");
+  document.getElementById("viewerFileName").textContent = meta.name;
+  document.getElementById("viewerFileMeta").textContent = `${formatSize(meta.size)} / ${meta.time}`;
+  if(nextUrlToRevoke){
+    URL.revokeObjectURL(nextUrlToRevoke);
+    nextUrlToRevoke = null;
+  }
+  const htmlBlob = record.blob.type
+    ? record.blob
+    : record.blob.slice(0,record.blob.size,"text/html;charset=UTF-8");
+  const newUrl = URL.createObjectURL(htmlBlob);
+  viewerPage.classList.remove("toolbar-hidden");
+  document.body.classList.add("viewer-open");
+  viewerPage.classList.add("active");
+  loading.classList.add("active");
+  iframe.classList.remove("ready");
+  clearTimeout(loadingTimer);
+  const oldUrl = currentUrl;
+  currentUrl = newUrl;
+  iframe.onload = async ()=>{
+    if(token !== openToken) return;
+    await frame();
+    await frame();
+    iframe.classList.add("ready");
+    loadingTimer = setTimeout(()=>{
+      if(token === openToken){
+        loading.classList.remove("active");
+      }
+    },120);
+    if(oldUrl){
+      setTimeout(()=>{
+        URL.revokeObjectURL(oldUrl);
+      },1000);
+    }
+  };
+  iframe.onerror = ()=>{
+    if(token !== openToken) return;
+    loading.classList.remove("active");
+    iframe.classList.add("ready");
+  };
+  await frame();
+  if(token !== openToken){
+    URL.revokeObjectURL(newUrl);
+    return;
+  }
+  iframe.src = newUrl;
+  loadingTimer = setTimeout(()=>{
+    if(token === openToken){
+      iframe.classList.add("ready");
+      loading.classList.remove("active");
+    }
+  },2500);
+}
+async function reloadViewer(){
+  if(!currentMeta) return;
+  await openFile(currentMeta);
+}
+function closeViewer(){
+  openToken++;
+  const viewerPage = document.getElementById("viewerPage");
+  const iframe = document.getElementById("fullscreenViewer");
+  const loading = document.getElementById("viewerLoading");
+  clearTimeout(loadingTimer);
+  iframe.onload = null;
+  iframe.onerror = null;
+  iframe.classList.remove("ready");
+  iframe.src = "about:blank";
+  if(currentUrl){
+    URL.revokeObjectURL(currentUrl);
+    currentUrl = null;
+  }
+  if(nextUrlToRevoke){
+    URL.revokeObjectURL(nextUrlToRevoke);
+    nextUrlToRevoke = null;
+  }
+  currentMeta = null;
+  loading.classList.remove("active");
+  viewerPage.classList.remove("active","toolbar-hidden");
+  document.body.classList.remove("viewer-open");
+  requestAnimationFrame(()=>{
+    window.scrollTo(0,savedScrollY);
+  });
+}
+function hideToolbar(){
+  document.getElementById("viewerPage").classList.add("toolbar-hidden");
+}
+function showToolbar(){
+  document.getElementById("viewerPage").classList.remove("toolbar-hidden");
+}
+document.getElementById("fileInput").addEventListener("change",async event=>{
+  const selected = Array.from(event.target.files || []);
+  const htmlFiles = selected.filter(file=>{
+    const lower = file.name.toLowerCase();
+    return lower.endsWith(".html") || lower.endsWith(".htm") || file.type === "text/html";
+  });
+  if(htmlFiles.length > 0){
+    await importFiles(htmlFiles);
+    await renderFileList();
+  }
+  event.target.value = "";
+});
+document.getElementById("backBtn").addEventListener("click",closeViewer);
+document.getElementById("reloadBtn").addEventListener("click",reloadViewer);
+document.getElementById("hideToolbarBtn").addEventListener("click",hideToolbar);
+document.getElementById("showToolbarBtn").addEventListener("click",showToolbar);
+document.addEventListener("keydown",event=>{
+  const viewer = document.getElementById("viewerPage");
+  if(!viewer.classList.contains("active")) return;
+  if(event.key === "Escape") closeViewer();
+  if(event.key === "h" || event.key === "H"){
+    viewer.classList.contains("toolbar-hidden") ? showToolbar() : hideToolbar();
+  }
+  if(event.key === "r" || event.key === "R"){
+    reloadViewer();
+  }
+});
+openDB()
+  .then(renderFileList)
+  .catch(error=>{
+    alert("DB ERROR: " + error);
+  });
+</script>
+</body>
+</html>
+
